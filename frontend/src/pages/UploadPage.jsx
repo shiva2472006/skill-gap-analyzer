@@ -48,25 +48,34 @@ export default function UploadPage() {
   setError("");
 
   try {
-    // Call backend
     const res = await fetch("http://127.0.0.1:5001/analyze", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        resume_text: skills,   // ⚠️ using skills for now (since PDF not parsed yet)
+        resume_text: skills,
         job_description: jd,
       }),
     });
 
-    const data = await res.json();
+    const data = await res.json();  // ✅ ONLY ONCE
+    console.log(data);
 
     // Save BOTH
     localStorage.setItem("analysis", JSON.stringify(data));
-    localStorage.setItem("sgJob", JSON.stringify({
-      jobTitle, company, level, domain, skills, jd, fileName: file?.name
-    }));
+    localStorage.setItem(
+      "sgJob",
+      JSON.stringify({
+        jobTitle,
+        company,
+        level,
+        domain,
+        skills,
+        jd,
+        fileName: file?.name,
+      })
+    );
 
     navigate("/dashboard");
 

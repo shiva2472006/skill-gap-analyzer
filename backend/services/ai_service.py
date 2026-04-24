@@ -1,9 +1,13 @@
 from groq import Groq
 import os
 import json
-import re   # ✅ ADD THIS
+import re
+from dotenv import load_dotenv   # ✅ ADD THIS
+
+load_dotenv()   # ✅ ADD THIS (VERY IMPORTANT)
 
 client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+
 
 def clean_json_response(text):
     return re.sub(r"```json|```", "", text).strip()
